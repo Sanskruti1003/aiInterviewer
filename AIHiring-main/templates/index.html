@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Home - AI Interview Assistant{% endblock %}
+
+{% block content %}
+<div class="hero-section">
+    <div class="container">
+        <h1>{{ translations.title }}</h1>
+        <p>{{ translations.subtitle }}</p>
+        
+        <div class="cta-section">
+            <h2>{{ translations.start_interview }}</h2>
+            <form action="{{ url_for('start_video_interview') }}" method="POST" class="interview-form">
+                <div class="form-group">
+                    <label for="job_role">{{ translations.select_job_role }}:</label>
+                    <select name="job_role" id="job_role" required>
+                        <option value="software_engineer">{{ translations.software_engineer }}</option>
+                        <option value="data_scientist">{{ translations.data_scientist }}</option>
+                        <option value="product_manager">{{ translations.product_manager }}</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" name="enable_voice" value="true" checked>
+                        {{ translations.enable_voice }}
+                    </label>
+                </div>
+                <button type="submit" class="btn btn-primary">{{ translations.start_interview }}</button>
+            </form>
+        </div>
+
+        <div class="features">
+            <div class="feature-card">
+                <h3>{{ translations.resume_analysis }}</h3>
+                <p>{{ translations.upload_resume }}</p>
+                <a href="{{ url_for('analyze_resume') }}" class="btn btn-secondary">{{ translations.analyze_resume }}</a>
+            </div>
+            
+            <div class="feature-card">
+                <h3>{{ translations.ai_questions }}</h3>
+                <p>{{ translations.personalized_questions }}</p>
+                <p>{{ translations.realtime_feedback }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
